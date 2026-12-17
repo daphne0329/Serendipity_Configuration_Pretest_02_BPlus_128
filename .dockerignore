@@ -1,0 +1,10 @@
+*
+!requirements.txt
+!app.py
+!materials.py
+!store.py
+!schema.sql
+!Pretest02.xlsx
+!manifest.json
+!templates/
+!templates/admin.html
