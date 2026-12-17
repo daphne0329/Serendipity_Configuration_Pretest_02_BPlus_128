@@ -1,0 +1,9 @@
+.env*
+__pycache__/
+*.pyc
+~$*
+*.log
+*.zip
+.venv/
+.pytest_cache/
+.ruff_cache/
