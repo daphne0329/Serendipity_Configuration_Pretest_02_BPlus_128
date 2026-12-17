@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pretest 02 | Article exposure</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;background:#f4f6f7;color:#123048;margin:auto;max-width:1080px;padding:24px}
+a{color:#006864} h1{margin:.35em 0} header{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:20px auto}
+article,details{padding:14px;background:white;border-radius:8px;border:1px solid #ccd8e0}
+strong{font-size:24px;display:block}details{margin:10px 0}summary{cursor:pointer;font-weight:bold}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #dee5ea;padding:6px}th:first-child,td:first-child{text-align:left}
+small{color:#425a6a}section{overflow:auto}
+</style><small>{{scope}}　/　B+ 128　/　Read only</small>
+<h1>Article exposure</h1>
+<a href="/admin">Refresh</a>　<a href="/admin/coverage.csv">Coverage CSV</a>　<a href="/admin/displays.csv">Confirmed displays CSV</a>　<a href="/admin/assignments.csv">Assignments CSV</a>
+<header>{% for k,v in metrics.items() %}<article>{{k}}<strong>{{v}}</strong></article>{% endfor %}</header>
+<p>Shown counts confirmed page displays, including partial responses. In reserve counts active, unseen slots. Submission is recorded separately by the workflow.</p>
+<small>Preferred → rarely read. P Politics · S Sports · E Entertainment · T Technology. LowP has 2 cross-topic articles. HighP has 4. Both reading contexts share a pool.</small>
+{% for p,items in rows|groupby('profile') %}
+<details><summary>{{ p[0] }} → {{ p[1] }}　·　{{ items|sum(attribute='shown') }} shown　·　{{ items|sum(attribute='held') }} held</summary>
+<section><table><thead><tr><th>Article</th><th>Type</th><th>Level</th><th>Share</th><th>Shown</th><th>Held</th></tr></thead>
+<tbody>{% for s in items %}<tr><td>{{s.article}}</td><td>{{s.kind}}</td><td>{{s.level}}</td><td>{{s.proportion}}</td><td>{{s.shown}}</td><td>{{s.held}}</td></tr>{% endfor %}</tbody></table></section></details>
+{% endfor %}</html>

@@ -1,0 +1,58 @@
+Qualtrics_Field	JSON_Field	Meaning_EN	JSON_Value_Type
+Recommendation_Status	Status	Response status; ok indicates success	Text
+Deployment_ID	Deployment_ID	Deployment and parameter configuration identifier	Text
+Pool_SHA256	Pool_SHA256	SHA256 checksum of the deployed candidate workbook	Text
+Assignment_ID	Assignment_ID	Identifier of the ordered set. Keep the precheck ID separate from the final ID.	Text
+Preferred_Code	Preferred_Code	Preferred topic code	Number
+Preferred_Topic	Preferred_Topic	Canonical preferred topic name	Text
+Rarely_Read_Code	Rarely_Read_Code	Rarely read topic code	Number
+Rarely_Read_Topic	Rarely_Read_Topic	Canonical rarely read topic name	Text
+Returned_Count	Returned_Count	Total number of returned articles: 12	Number
+Prefer_Article1_ID	Prefer_Article1_ID	Normal, article 1: Article ID	Text
+Prefer_Article1_Title	Prefer_Article1_Title	Normal, article 1: Title	Text
+Prefer_Article1_Text	Prefer_Article1_Text	Normal, article 1: Full article text	Text
+Prefer_Article1_Topic	Prefer_Article1_Topic	Normal, article 1: Original primary topic	Text
+Prefer_Article2_ID	Prefer_Article2_ID	Normal, article 2: Article ID	Text
+Prefer_Article2_Title	Prefer_Article2_Title	Normal, article 2: Title	Text
+Prefer_Article2_Text	Prefer_Article2_Text	Normal, article 2: Full article text	Text
+Prefer_Article2_Topic	Prefer_Article2_Topic	Normal, article 2: Original primary topic	Text
+Prefer_Article3_ID	Prefer_Article3_ID	Normal, article 3: Article ID	Text
+Prefer_Article3_Title	Prefer_Article3_Title	Normal, article 3: Title	Text
+Prefer_Article3_Text	Prefer_Article3_Text	Normal, article 3: Full article text	Text
+Prefer_Article3_Topic	Prefer_Article3_Topic	Normal, article 3: Original primary topic	Text
+Prefer_Article4_ID	Prefer_Article4_ID	Normal, article 4: Article ID	Text
+Prefer_Article4_Title	Prefer_Article4_Title	Normal, article 4: Title	Text
+Prefer_Article4_Text	Prefer_Article4_Text	Normal, article 4: Full article text	Text
+Prefer_Article4_Topic	Prefer_Article4_Topic	Normal, article 4: Original primary topic	Text
+LowUnexpectedness_Article1_ID	LowUnexpectedness_Article1_ID	Low unexpectedness, article 1: Article ID	Text
+LowUnexpectedness_Article1_Title	LowUnexpectedness_Article1_Title	Low unexpectedness, article 1: Title	Text
+LowUnexpectedness_Article1_Text	LowUnexpectedness_Article1_Text	Low unexpectedness, article 1: Full article text	Text
+LowUnexpectedness_Article1_Topic	LowUnexpectedness_Article1_Topic	Low unexpectedness, article 1: Original primary topic	Text
+LowUnexpectedness_Article2_ID	LowUnexpectedness_Article2_ID	Low unexpectedness, article 2: Article ID	Text
+LowUnexpectedness_Article2_Title	LowUnexpectedness_Article2_Title	Low unexpectedness, article 2: Title	Text
+LowUnexpectedness_Article2_Text	LowUnexpectedness_Article2_Text	Low unexpectedness, article 2: Full article text	Text
+LowUnexpectedness_Article2_Topic	LowUnexpectedness_Article2_Topic	Low unexpectedness, article 2: Original primary topic	Text
+LowUnexpectedness_Article3_ID	LowUnexpectedness_Article3_ID	Low unexpectedness, article 3: Article ID	Text
+LowUnexpectedness_Article3_Title	LowUnexpectedness_Article3_Title	Low unexpectedness, article 3: Title	Text
+LowUnexpectedness_Article3_Text	LowUnexpectedness_Article3_Text	Low unexpectedness, article 3: Full article text	Text
+LowUnexpectedness_Article3_Topic	LowUnexpectedness_Article3_Topic	Low unexpectedness, article 3: Original primary topic	Text
+LowUnexpectedness_Article4_ID	LowUnexpectedness_Article4_ID	Low unexpectedness, article 4: Article ID	Text
+LowUnexpectedness_Article4_Title	LowUnexpectedness_Article4_Title	Low unexpectedness, article 4: Title	Text
+LowUnexpectedness_Article4_Text	LowUnexpectedness_Article4_Text	Low unexpectedness, article 4: Full article text	Text
+LowUnexpectedness_Article4_Topic	LowUnexpectedness_Article4_Topic	Low unexpectedness, article 4: Original primary topic	Text
+HighUnexpectedness_Article1_ID	HighUnexpectedness_Article1_ID	High unexpectedness, article 1: Article ID	Text
+HighUnexpectedness_Article1_Title	HighUnexpectedness_Article1_Title	High unexpectedness, article 1: Title	Text
+HighUnexpectedness_Article1_Text	HighUnexpectedness_Article1_Text	High unexpectedness, article 1: Full article text	Text
+HighUnexpectedness_Article1_Topic	HighUnexpectedness_Article1_Topic	High unexpectedness, article 1: Original primary topic	Text
+HighUnexpectedness_Article2_ID	HighUnexpectedness_Article2_ID	High unexpectedness, article 2: Article ID	Text
+HighUnexpectedness_Article2_Title	HighUnexpectedness_Article2_Title	High unexpectedness, article 2: Title	Text
+HighUnexpectedness_Article2_Text	HighUnexpectedness_Article2_Text	High unexpectedness, article 2: Full article text	Text
+HighUnexpectedness_Article2_Topic	HighUnexpectedness_Article2_Topic	High unexpectedness, article 2: Original primary topic	Text
+HighUnexpectedness_Article3_ID	HighUnexpectedness_Article3_ID	High unexpectedness, article 3: Article ID	Text
+HighUnexpectedness_Article3_Title	HighUnexpectedness_Article3_Title	High unexpectedness, article 3: Title	Text
+HighUnexpectedness_Article3_Text	HighUnexpectedness_Article3_Text	High unexpectedness, article 3: Full article text	Text
+HighUnexpectedness_Article3_Topic	HighUnexpectedness_Article3_Topic	High unexpectedness, article 3: Original primary topic	Text
+HighUnexpectedness_Article4_ID	HighUnexpectedness_Article4_ID	High unexpectedness, article 4: Article ID	Text
+HighUnexpectedness_Article4_Title	HighUnexpectedness_Article4_Title	High unexpectedness, article 4: Title	Text
+HighUnexpectedness_Article4_Text	HighUnexpectedness_Article4_Text	High unexpectedness, article 4: Full article text	Text
+HighUnexpectedness_Article4_Topic	HighUnexpectedness_Article4_Topic	High unexpectedness, article 4: Original primary topic	Text
