@@ -72,16 +72,20 @@ class Store:
                     raise
                 time.sleep(0.08)
 
-    def preflight(self, db, p, pid):
-        pre = self.sign("precheck", pid)
+    def preflight(self, db, p, pid, session_id=None):
+        # A fresh Qualtrics response can still belong to the same study session.
+        # Persist only a keyed, run-specific digest of the session identifier.
+        pre = self.sign("session", session_id) if session_id else self.sign("precheck", pid)
         db.execute(
             "INSERT INTO pt02_assignments(scope,pre,profile) VALUES (%s,%s,%s) ON CONFLICT DO NOTHING",
             (self.scope, pre, p),
         )
         row = db.execute(
-            "SELECT profile FROM pt02_assignments WHERE scope=%s AND pre=%s",
+            "SELECT profile,completed_at FROM pt02_assignments WHERE scope=%s AND pre=%s",
             (self.scope, pre),
         ).fetchone()
+        if session_id and row["completed_at"]:
+            raise Problem("ALREADY_COMPLETED", "This study session is complete.", 409)
         if p != row["profile"]:
             raise Problem(
                 "PROFILE_CONFLICT", "Use the original profile for this response.", 409
@@ -101,11 +105,13 @@ class Store:
             )
         return r
 
-    def reserve(self, db, pre, group):
+    def reserve(self, db, pre, group, session_mode=False):
         row = self.row(db, pre, True)
         profile = row["profile"]
         if row["aid"]:
-            if row["arm"] != group:
+            if session_mode and row["completed_at"]:
+                raise Problem("ALREADY_COMPLETED", "This study session is complete.", 409)
+            if row["arm"] != group and not session_mode:
                 raise Problem("GROUP_CONFLICT", "Group already assigned.", 409)
             if row["expired"]:
                 raise Problem("EXPIRED", "Display session expired.", 410)
@@ -143,18 +149,21 @@ class Store:
         )
         return answer
 
-    def confirm(self, db, aid, group, order, ids):
+    def confirm(self, db, aid, group, order, ids, session_mode=False):
         r = self.row(db, aid)
         if r["expired"]:
             raise Problem("EXPIRED", "Display session expired.", 410)
-        if (
-            r["arm"] != group
-            or r["order_id"] not in (None, order)
-            or ordered(r["ids"], group, order) != ids
-        ):
+        if session_mode and r["completed_at"]:
+            raise Problem("ALREADY_COMPLETED", "This study session is complete.", 409)
+        # Always verify the six proposed IDs, even if a restart randomized again.
+        # Only the session endpoint can replace a new proposal with a pinned list.
+        conflict = r["arm"] != group or r["order_id"] not in (None, order)
+        if (conflict and not session_mode) or ordered(r["ids"], group, order) != ids:
             raise Problem(
                 "LIST_MISMATCH", "Check group, order and all six displayed IDs.", 409
             )
+        group, order = r["arm"], r["order_id"] or order
+        ids = ordered(r["ids"], group, order)
         if not r["order_id"]:
             db.execute(
                 """UPDATE pt02_assignments SET order_id=%s,confirmed_at=clock_timestamp()
@@ -170,11 +179,17 @@ class Store:
                 != 6
             ):
                 raise RuntimeError("Missing display slots")
-        return dict(
+        result = dict(
             List_Status="ok",
             Display_Token=aid + "." + self.sign("display", aid),
             List_Count=6,
         )
+        if session_mode:
+            result.update(Group=group, Order_ID=order)
+            for pos, article in enumerate(ids, 1):
+                for field, value in self.catalog.items[article].items():
+                    result[f"__js_Read_{pos:02}_{field}"] = value
+        return result
 
     def show(self, db, aid, pos, article, checksum):
         r = self.row(db, aid)

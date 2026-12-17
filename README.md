@@ -28,6 +28,8 @@ For a local test with an isolated database, install requirements.txt in a virtua
 
 ## Allocation
 
+Use the three authenticated `/session/` routes together as specified in [the integration plan](qualtrics_plan.json). For a stable study SESSION_ID the first group and first confirmed order persist across fresh response IDs. The server stores only a run-specific keyed digest of the session identifier. A fresh response may repeat reading pages, but each article position counts only once. The service cannot restore survey answers or the browser's page. Missing session IDs are rejected in live session mode. Retain the original routes only for response-based clients. Do not mix the two paths within one study session.
+
 1. Precheck validates the profile and returns 12 provisional candidates. No articles are held or counted.
 2. After Qualtrics selects the group, reserve creates one fixed assignment. For LowP the list uses four regular and two cross-topic articles. For HighP it uses two regular and four cross-topic articles. The cross-topic articles all belong to the assigned U level. Only six slots enter the balancing calculation.
 3. For each category, load is confirmed displays plus unexpired unseen reservations. Minimize total load within the profile, U level and proportion first. Break ties by the shared pool for the preferred topic, then the specific reading context, then the fewest broken pairs. Randomize remaining ties and shuffle within category. Both reading contexts share the primary counts. Qualtrics retains control of group and position randomization.

@@ -218,8 +218,11 @@ def create_app(config=None):
         )
 
     @app.post("/generate-recommendation")
+    @app.post("/session/precheck")
     def preflight():
-        d = body("preferred", "rarely_read", "participant_id")
+        session_mode = request.path == "/session/precheck"
+        extra = ("session_id",) if session_mode else ()
+        d = body("preferred", "rarely_read", "participant_id", *extra)
         a = topic(d["preferred"])
         b = topic(d["rarely_read"])
         if a == b:
@@ -230,18 +233,26 @@ def create_app(config=None):
             r"[a-zA-Z0-9._:-]{1,128}",
             "INVALID_PARTICIPANT_ID",
         )
-        return jsonify(store.execute(store.preflight, a + b, pid))
+        sid = d.get("session_id", "")
+        if sid not in (None, ""):
+            sid = check(sid, r"[a-zA-Z0-9._:-]{1,128}", "INVALID_SESSION_ID")
+        elif session_mode and mode != "test":
+            raise Problem("MISSING_SESSION", "A study session is required.")
+        return jsonify(store.execute(store.preflight, a + b, pid, sid))
 
     @app.post("/reserve")
+    @app.post("/session/reserve")
     def reserve():
         d = body("precheck_id", "group")
         return jsonify(
             store.execute(
-                store.reserve, hexid(d["precheck_id"]), valid_choice(d["group"], GROUPS)
+                store.reserve, hexid(d["precheck_id"]), valid_choice(d["group"], GROUPS),
+                request.path == "/session/reserve",
             )
         )
 
     @app.post("/confirm-list")
+    @app.post("/session/confirm-list")
     def confirm():
         fields = [f"read_{j:02}_id" for j in range(1, 7)]
         d = body("assignment_id", "group", "order_id", *fields)
@@ -252,6 +263,7 @@ def create_app(config=None):
                 valid_choice(d["group"], GROUPS),
                 valid_choice(d["order_id"], ORDERS),
                 [d[k] for k in fields],
+                request.path == "/session/confirm-list",
             )
         )
 

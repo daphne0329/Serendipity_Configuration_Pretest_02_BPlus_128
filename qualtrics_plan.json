@@ -8,12 +8,13 @@
       "auth_header": "X-API-Key",
       "auth_source": "Qualtrics server credential only",
       "retry_transport_or_incomplete_once": true,
-      "path": "/generate-recommendation",
+      "path": "/session/precheck",
       "stage": "before the group randomizer",
       "body": {
         "preferred": "${q://QID5/SelectedChoicesRecode}",
         "rarely_read": "${q://QID7/SelectedChoicesRecode}",
-        "participant_id": "${e://Field/ResponseID}"
+        "participant_id": "${e://Field/ResponseID}",
+        "session_id": "${e://Field/SESSION_ID}"
       },
       "response_map": {
         "Status": "Recommendation_Status",
@@ -206,7 +207,7 @@
       "auth_header": "X-API-Key",
       "auth_source": "Qualtrics server credential only",
       "retry_transport_or_incomplete_once": true,
-      "path": "/reserve",
+      "path": "/session/reserve",
       "stage": "after Group and before the 15-order randomizer in each group",
       "body": {
         "precheck_id": "${e://Field/Precheck_ID}",
@@ -403,7 +404,7 @@
       "auth_header": "X-API-Key",
       "auth_source": "Qualtrics server credential only",
       "retry_transport_or_incomplete_once": true,
-      "path": "/confirm-list",
+      "path": "/session/confirm-list",
       "stage": "after order mapping and before the reading block in each group",
       "body": {
         "assignment_id": "${e://Field/Assignment_ID}",
@@ -419,7 +420,33 @@
       "response_map": {
         "List_Status": "List_Status",
         "Display_Token": "Display_Token",
-        "List_Count": "List_Count"
+        "List_Count": "List_Count",
+        "Group": "Group",
+        "Order_ID": "Order_ID",
+        "__js_Read_01_ID": "__js_Read_01_ID",
+        "__js_Read_01_Title": "__js_Read_01_Title",
+        "__js_Read_01_Text": "__js_Read_01_Text",
+        "__js_Read_01_Topic": "__js_Read_01_Topic",
+        "__js_Read_02_ID": "__js_Read_02_ID",
+        "__js_Read_02_Title": "__js_Read_02_Title",
+        "__js_Read_02_Text": "__js_Read_02_Text",
+        "__js_Read_02_Topic": "__js_Read_02_Topic",
+        "__js_Read_03_ID": "__js_Read_03_ID",
+        "__js_Read_03_Title": "__js_Read_03_Title",
+        "__js_Read_03_Text": "__js_Read_03_Text",
+        "__js_Read_03_Topic": "__js_Read_03_Topic",
+        "__js_Read_04_ID": "__js_Read_04_ID",
+        "__js_Read_04_Title": "__js_Read_04_Title",
+        "__js_Read_04_Text": "__js_Read_04_Text",
+        "__js_Read_04_Topic": "__js_Read_04_Topic",
+        "__js_Read_05_ID": "__js_Read_05_ID",
+        "__js_Read_05_Title": "__js_Read_05_Title",
+        "__js_Read_05_Text": "__js_Read_05_Text",
+        "__js_Read_05_Topic": "__js_Read_05_Topic",
+        "__js_Read_06_ID": "__js_Read_06_ID",
+        "__js_Read_06_Title": "__js_Read_06_Title",
+        "__js_Read_06_Text": "__js_Read_06_Text",
+        "__js_Read_06_Topic": "__js_Read_06_Topic"
       },
       "reset_before_attempt": [
         "List_Status",
